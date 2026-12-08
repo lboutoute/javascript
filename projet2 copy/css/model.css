@@ -1,0 +1,66 @@
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050816;
+    color: #eaf4ff;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #0b1026;
+}
+
+.navbar h1 span {
+    color: #9d7bff;
+}
+
+.navbar a {
+    color: #eaf4ff;
+    text-decoration: none;
+}
+
+/* CONTENU */
+
+.model-container {
+    padding: 50px;
+    text-align: center;
+}
+
+.model-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* CARTES */
+
+.model-card {
+    padding: 30px;
+    background: #111a35;
+    border: 1px solid #39345e;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.model-card:hover {
+    transform: translateY(-8px);
+    border-color: #9d7bff;
+    box-shadow: 0 0 25px #9d7bff44;
+}
+
+.model-card button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #8055ff;
+    color: white;
+    cursor: pointer;
+}

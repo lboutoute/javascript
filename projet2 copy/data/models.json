@@ -1,0 +1,190 @@
+
+{
+  "models": [
+    {
+      "id": "systeme-solaire",
+      "name": "Système solaire",
+      "description": "Notre système solaire.",
+      "star": {
+        "name": "Soleil",
+        "type": "Naine jaune",
+        "color": "#ffce70",
+        "size": 130
+      },
+      "planets": [
+        {
+          "id": "mercure",
+          "name": "Mercure",
+          "type": "Tellurique",
+          "color": "#a5a5a5",
+          "size": 20,
+          "speed": 10
+        },
+        {
+          "id": "venus",
+          "name": "Vénus",
+          "type": "Tellurique",
+          "color": "#e6b875",
+          "size": 30,
+          "speed": 18
+        },
+        {
+          "id": "terre",
+          "name": "Terre",
+          "type": "Tellurique",
+          "color": "#438bdf",
+          "size": 32,
+          "speed": 25
+        }
+      ]
+    },
+    {
+      "id": "systeme-froid",
+      "name": "Système froid",
+      "description": "Un système glacé et mystérieux.",
+      "star": {
+        "name": "Étoile bleue",
+        "type": "Étoile bleue",
+        "color": "#8bdfff",
+        "size": 110
+      },
+      "planets": [
+        {
+          "id": "glacius",
+          "name": "Glacius",
+          "type": "Glacée",
+          "color": "#a5eaff",
+          "size": 35,
+          "speed": 20
+        },
+        {
+          "id": "nival",
+          "name": "Nival",
+          "type": "Glacée",
+          "color": "#dceeff",
+          "size": 45,
+          "speed": 35
+        }
+      ]
+    },
+    {
+      "id": "systeme-volcano",
+      "name": "Système Volcano",
+      "description": "Un système brûlant aux planètes volcaniques.",
+      "star": {
+        "name": "Cœur ardent",
+        "type": "Géante rouge",
+        "color": "#ff6b35",
+        "size": 145
+      },
+      "planets": [
+        {
+          "id": "pyros",
+          "name": "Pyros",
+          "type": "Volcanique",
+          "color": "#ff4b22",
+          "size": 40,
+          "speed": 15
+        },
+        {
+          "id": "magna",
+          "name": "Magna",
+          "type": "Volcanique",
+          "color": "#ff9b38",
+          "size": 55,
+          "speed": 30
+        }
+      ]
+    },
+    {
+      "id": "trou-noir",
+      "name": "Trou noir",
+      "description": "Un système gravitant autour d'une singularité.",
+      "star": {
+        "name": "Singularité",
+        "type": "Naine blanche",
+        "color": "#21152e",
+        "size": 130
+      },
+      "planets": [
+        {
+          "id": "abyss",
+          "name": "Abyss",
+          "type": "Tellurique",
+          "color": "#7447a8",
+          "size": 35,
+          "speed": 12
+        },
+        {
+          "id": "void",
+          "name": "Void",
+          "type": "Gazeuse",
+          "color": "#c18cff",
+          "size": 60,
+          "speed": 25
+        }
+      ]
+    },
+    {
+      "id": "observatoire-comete",
+      "name": "Observatoire de comète",
+      "description": "Explorez les six espaces de l'observatoire.",
+      "star": {
+        "name": "Comète",
+        "type": "Naine jaune",
+        "color": "#ffe6a0",
+        "size": 120
+      },
+      "planets": [
+        {
+          "id": "terrasse",
+          "name": "Terrasse",
+          "type": "Tellurique",
+          "color": "#75c9e8",
+          "size": 45,
+          "speed": 20
+        },
+        {
+          "id": "cuisine",
+          "name": "Cuisine",
+          "type": "Volcanique",
+          "color": "#ff9c54",
+          "size": 38,
+          "speed": 25
+        },
+        {
+          "id": "chambre",
+          "name": "Chambre",
+          "type": "Glacée",
+          "color": "#b9a5ef",
+          "size": 42,
+          "speed": 30
+        },
+        {
+          "id": "salle-machines",
+          "name": "Salle des machines",
+          "type": "Tellurique",
+          "color": "#8b9ba8",
+          "size": 55,
+          "speed": 35
+        },
+        {
+          "id": "grenier",
+          "name": "Grenier",
+          "type": "Tellurique",
+          "color": "#c99b65",
+          "size": 35,
+          "speed": 40
+        },
+        {
+          "id": "salle-jeux",
+          "name": "Salle de jeux",
+          "type": "Gazeuse",
+          "color": "#ed83c9",
+          "size": 50,
+          "speed": 45
+        }
+      ]
+    }
+  ]
+}

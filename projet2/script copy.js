@@ -66,6 +66,303 @@ const planetDrawer = document.getElementById("planetDrawer");
 
 const addPlanetBtn = document.getElementById("addPlanetBtn");
 
+/* ==========================================
+   APPARITIONS DESSINÉES
+========================================== */
+
+// Création de la couche des apparitions
+const apparitionLayer = document.createElement("div");
+apparitionLayer.className = "apparition-layer";
+
+// Image des yeux
+const chaosEyes = document.createElement("img");
+chaosEyes.src = "assets/yeux.png";
+chaosEyes.className = "apparition apparition-eyes";
+chaosEyes.alt = "";
+
+// Image du Petit Prince
+const littlePrince = document.createElement("img");
+littlePrince.src = "assets/petit-prince.png";
+littlePrince.className = "apparition apparition-prince";
+littlePrince.alt = "";
+
+// Ajout des images dans la couche
+apparitionLayer.appendChild(chaosEyes);
+apparitionLayer.appendChild(littlePrince);
+
+/* ==========================================
+   ÉVÉNEMENTS SPÉCIAUX
+========================================== */
+
+
+
+// Texte poétique
+const poetryText = document.createElement("div");
+poetryText.className = "poetry-text";
+poetryText.innerHTML = `
+    <p>Mes forêts sont de longues traînées de temps</p>
+    <span>HÉLÈNE DORION</span>
+`;
+apparitionLayer.appendChild(poetryText);
+
+
+// Évite de lancer plusieurs événements en même temps
+let specialEventRunning = false;
+
+
+/* ==========================================
+   ÉVÉNEMENT MELANCHOLIA
+========================================== */
+
+
+function showMelancholia() {
+
+    if (specialEventRunning) return;
+
+    const targetPlanet = solarSystem.planets.find(
+        planet => planet.name.trim().toLowerCase() === "melancholia"
+    );
+
+    if (!targetPlanet) return;
+
+    const orbit = orbitContainer.querySelector(
+        `[data-planet-id="${targetPlanet.id}"]`
+    );
+
+    if (!orbit) return;
+
+    const planetVisual = orbit.querySelector(".orbit-planet");
+
+    if (!planetVisual) return;
+
+    specialEventRunning = true;
+
+    const viewRect = solarView.getBoundingClientRect();
+    const planetRect = planetVisual.getBoundingClientRect();
+
+    const targetX =
+        planetRect.left + planetRect.width / 2 - viewRect.left;
+
+    const targetY =
+        planetRect.top + planetRect.height / 2 - viewRect.top;
+
+    // ==========================================
+    // PHASE 1 : APPROCHE DE MELANCHOLIA
+    // ==========================================
+
+    solarView.classList.add("melancholia-camera");
+
+    // On ralentit les orbites
+    orbitContainer.querySelectorAll(".orbit").forEach(orbit => {
+        orbit.style.animationDuration = "40s";
+    });
+
+    // Position initiale de la géante
+    melancholiaPlanet.style.left = solarView.clientWidth + 200 + "px";
+    melancholiaPlanet.style.top = targetY + "px";
+
+    melancholiaPlanet.style.transform =
+        "translate(-50%, -50%) scale(0.15)";
+
+    melancholiaPlanet.classList.remove("approaching", "impact");
+
+    melancholiaPlanet.offsetWidth;
+
+    // ==========================================
+    // PHASE 2 : LA GÉANTE SE RAPPROCHE
+    // ==========================================
+
+    setTimeout(() => {
+
+        melancholiaPlanet.style.left = targetX + "px";
+        melancholiaPlanet.style.top = targetY + "px";
+
+        melancholiaPlanet.style.transform =
+            "translate(-50%, -50%) scale(8)";
+
+        melancholiaPlanet.classList.add("approaching");
+
+    }, 1000);
+
+    // ==========================================
+    // PHASE 3 : COLLISION
+    // ==========================================
+
+    setTimeout(() => {
+
+        melancholiaFlash.classList.add("visible");
+
+        planetVisual.classList.add("melancholia-destroyed");
+
+        melancholiaPlanet.classList.add("impact");
+
+    }, 11000);
+
+    // ==========================================
+    // PHASE 4 : RETOUR
+    // ==========================================
+
+    setTimeout(() => {
+
+        melancholiaFlash.classList.remove("visible");
+
+        melancholiaPlanet.classList.remove(
+            "approaching",
+            "impact"
+        );
+
+        planetVisual.classList.remove("melancholia-destroyed");
+
+        melancholiaPlanet.style.left = "-500px";
+
+        melancholiaPlanet.style.transform =
+            "translate(-50%, -50%) scale(0.15)";
+
+        solarView.classList.remove("melancholia-camera");
+
+        updateOrbitSpeeds();
+
+        specialEventRunning = false;
+
+    }, 14000);
+
+}
+
+
+
+/* ==========================================
+   ÉVÉNEMENT POÉTIQUE : MES FORÊTS
+========================================== */
+
+function showPoetry() {
+
+    if (specialEventRunning) return;
+
+    if (solarSystem.planets.length === 0) {
+        alert("Ajoute au moins une planète pour découvrir cette apparition.");
+        return;
+    }
+
+    specialEventRunning = true;
+
+    const orbits = orbitContainer.querySelectorAll(".orbit");
+
+    // Phase 1 : accélération des orbites
+    orbits.forEach(orbit => {
+
+        const baseSpeed = Number(orbit.dataset.baseSpeed);
+
+        orbit.style.animationDuration =
+            Math.max(baseSpeed / 5, 0.5) + "s";
+
+    });
+
+    // Phase 2 : alignement
+    setTimeout(() => {
+
+        solarView.classList.add("poetry-mode");
+
+    }, 2500);
+
+    // Phase 3 : apparition du texte
+    setTimeout(() => {
+
+        poetryText.classList.add("visible");
+
+    }, 4000);
+
+    // Phase 4 : disparition du texte
+    setTimeout(() => {
+
+        poetryText.classList.remove("visible");
+
+    }, 10500);
+
+    // Phase 5 : retour au système normal
+    setTimeout(() => {
+
+        solarView.classList.remove("poetry-mode");
+
+        // Restaurer les vitesses habituelles
+        updateOrbitSpeeds();
+
+        specialEventRunning = false;
+
+    }, 13000);
+
+}
+
+
+// La couche est placée dans la zone du système solaire
+solarView.appendChild(apparitionLayer);
+
+
+/* ==========================================
+   APPARITION DES YEUX
+========================================== */
+
+let chaosEyesVisible = false;
+
+function updateChaosEyes() {
+
+    // Les yeux apparaissent lorsque le chaos est suffisamment élevé
+    if (!chaosEyesVisible && chaos >= 5) {
+        chaosEyesVisible = true;
+    }
+
+    // Ils disparaissent lorsque le chaos est retombé
+    if (chaosEyesVisible && chaos <= 3.5) {
+        chaosEyesVisible = false;
+    }
+
+    // Choisir l'image selon l'état du clic
+    if (isDragging) {
+        chaosEyes.src = "assets/yeux-ferme.png";
+    } else {
+        chaosEyes.src = "assets/yeux.png";
+    }
+
+    // Afficher ou masquer les yeux
+    chaosEyes.classList.toggle(
+        "visible",
+        chaosEyesVisible
+    );
+}
+
+
+/* ==========================================
+   APPARITION DU PETIT PRINCE
+========================================== */
+
+let littlePrinceTimer = null;
+
+function showLittlePrince() {
+
+    // Évite de cumuler plusieurs temporisations
+    clearTimeout(littlePrinceTimer);
+
+    // Fait apparaître la constellation
+    littlePrince.classList.add("visible");
+
+    // La laisse visible pendant 6 secondes
+    littlePrinceTimer = setTimeout(() => {
+
+        littlePrince.classList.remove("visible");
+
+    }, 6000);
+}
+
+
+
+
+
+// Fiche d'information des planètes
+const planetInfoTooltip = document.createElement("div");
+
+planetInfoTooltip.className = "planet-info-tooltip";
+
+solarView.appendChild(planetInfoTooltip);
+
 
 // ==========================================
 // SAUVEGARDE
@@ -211,9 +508,9 @@ function renderPlanets() {
 
         const card = document.createElement("article");
 
-card.className = "planet-card";
-card.draggable = true;
-card.dataset.id = planet.id;
+        card.className = "planet-card";
+        card.draggable = true;
+        card.dataset.id = planet.id;
 
         const preview = document.createElement("span");
         preview.className = "planet-preview";
@@ -228,6 +525,17 @@ card.dataset.id = planet.id;
         const type = document.createElement("p");
         type.textContent = planet.type;
 
+        // Bouton Modifier
+        const editBtn = document.createElement("button");
+        editBtn.className = "edit-btn";
+        editBtn.textContent = "Modifier";
+        editBtn.type = "button";
+
+        editBtn.addEventListener("click", () => {
+            openEditPlanetModal(planet.id);
+        });
+
+        // Bouton Supprimer
         const deleteBtn = document.createElement("button");
         deleteBtn.className = "delete-btn";
         deleteBtn.textContent = "Supprimer";
@@ -237,7 +545,13 @@ card.dataset.id = planet.id;
             deletePlanet(planet.id);
         });
 
-        card.append(preview, title, type, deleteBtn);
+        card.append(
+            preview,
+            title,
+            type,
+            editBtn,
+            deleteBtn
+        );
 
         container.appendChild(card);
 
@@ -348,26 +662,16 @@ planetContainer.addEventListener("dragend", () => {
 
 function addPlanet() {
 
-    if (solarSystem.planets.length >= 10) {
-
-        alert("Maximum 10 planètes !");
-        return;
-
-    }
-
     const name =
         document.getElementById("planetName").value.trim();
 
     if (!name) {
-
         alert("Donne un nom à ta planète !");
         return;
-
     }
 
-    const planet = {
-
-        id: crypto.randomUUID(),
+    // Récupérer les informations du formulaire
+    const planetData = {
 
         name: name,
 
@@ -375,13 +679,49 @@ function addPlanet() {
 
         color: document.getElementById("planetColor").value,
 
-        size: Number(document.getElementById("planetSize").value),
-
-        speed: Math.random() * 40 + 10
+        size: Number(document.getElementById("planetSize").value)
 
     };
 
-    solarSystem.planets.push(planet);
+    // MODE MODIFICATION
+    if (editingPlanetId !== null) {
+
+        const planet = solarSystem.planets.find(
+            planet => planet.id === editingPlanetId
+        );
+
+        if (!planet) return;
+
+        // Modifier les propriétés sans toucher à l'identifiant
+        // ni à la vitesse orbitale
+        planet.name = planetData.name;
+        planet.type = planetData.type;
+        planet.color = planetData.color;
+        planet.size = planetData.size;
+
+    }
+
+    // MODE CRÉATION
+    else {
+
+        if (solarSystem.planets.length >= 10) {
+            alert("Maximum 10 planètes !");
+            return;
+        }
+
+        const planet = {
+
+            id: crypto.randomUUID(),
+
+            ...planetData,
+
+            speed: Math.random() * 40 + 10
+
+        };
+
+        solarSystem.planets.push(planet);
+
+    }
 
     closePlanetModal();
 
@@ -389,7 +729,33 @@ function addPlanet() {
 
     renderAll();
 
-    document.getElementById("planetName").value = "";
+// ==========================================
+// DÉTECTION DES NOMS SECRETS
+// ==========================================
+
+const specialName = name
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+// Petit Prince
+if (specialName === "petit prince") {
+    showLittlePrince();
+}
+
+// Melancholia
+if (specialName === "melancholia") {
+    showMelancholia();
+}
+
+// Référence à Hélène Dorion
+if (
+    specialName === "mes forets" ||
+    specialName === "mes forêts"
+) {
+    showPoetry();
+}
 
 }
 
@@ -420,11 +786,11 @@ function getPlanetGlow(type) {
 
     const glows = {
 
-        "Gazeuse": "rgba(250, 213, 165, 0.47)",
-        "Glacée": "rgba(0, 183, 255, 0.38)",
-        "Volcanique": "rgba(255, 34, 0, 0.4)",
-        "Tellurique": "rgba(27, 61, 39, 0.36)",
-        "Désertique": "rgba(136, 107, 64, 0.34)"
+        "Gazeuse": "#ffce70",
+        "Glacée": "#388cff",
+        "Volcanique": "#ff392b",
+        "Tellurique": "#e8f5ff",
+        "Désertique": "#ffce70"
 
     };
 
@@ -460,6 +826,44 @@ function renderSolarView() {
     const starColor = solarSystem.star.color;
     const starGlow = getStarGlow(solarSystem.star.type);
 
+    // Changer les couleurs des nébuleuses selon l'étoile
+
+const starfield = document.getElementById("starfield");
+
+const nebulaThemes = [
+    "theme-naine-rouge",
+    "theme-etoile-bleue",
+    "theme-geante-rouge",
+    "theme-geante-bleue",
+    "theme-naine-blanche"
+];
+
+// Retirer l'ancien thème
+starfield.classList.remove(...nebulaThemes);
+
+// Intensité de la nébuleuse selon le nombre de planètes
+const planetCount = solarSystem.planets.length;
+
+const intensity = (planetCount / 10) * 0.9;
+
+starfield.style.setProperty(
+    "--nebula-intensity",
+    intensity
+);
+
+// Appliquer le nouveau thème
+const theme = {
+    "Naine rouge": "theme-naine-rouge",
+    "Étoile bleue": "theme-etoile-bleue",
+    "Géante rouge": "theme-geante-rouge",
+    "Géante bleue": "theme-geante-bleue",
+    "Naine blanche": "theme-naine-blanche"
+};
+
+starfield.classList.add(
+    theme[solarSystem.star.type] || "theme-naine-jaune"
+);
+
     starVisual.style.setProperty("--star-glow", starGlow);
 
     starVisual.style.backgroundColor = starColor;
@@ -482,7 +886,23 @@ function renderSolarView() {
     solarSystem.planets.forEach((planet, index) => {
 
         const orbit = document.createElement("span");
-        orbit.className = "orbit";
+
+orbit.className = "orbit";
+
+orbit.classList.add(index % 2 === 0 ? "orbit-right" : "orbit-left");
+
+const sideIndex = Math.floor(index / 2);
+
+const distance = 180 + sideIndex * 130;
+
+orbit.style.setProperty(
+    "--poetry-x",
+    index % 2 === 0 ? `${distance}px` : `${-distance}px`
+);
+
+orbit.style.setProperty("--poetry-y", "0px");
+
+orbit.dataset.planetId = planet.id;
 
         const orbitSize = 300 + index * 60;
 
@@ -519,8 +939,130 @@ function renderSolarView() {
         orbitContainer.appendChild(orbit);
 
     });
+    
 
 }
+
+
+/* ==========================================
+   SURVOL ET INFORMATIONS DES PLANÈTES
+========================================== */
+
+function hidePlanetInfo() {
+
+    document.querySelectorAll(".orbit.is-hovered").forEach(orbit => {
+        orbit.classList.remove("is-hovered");
+    });
+
+    document.querySelectorAll(".orbit-planet.is-hovered").forEach(planet => {
+        planet.classList.remove("is-hovered");
+    });
+
+    planetInfoTooltip.classList.remove("visible");
+
+}
+
+
+
+document.addEventListener("pointermove", event => {
+
+    if (isDragging) {
+        hidePlanetInfo();
+        return;
+    }
+
+    if (!solarView.contains(event.target)) {
+        hidePlanetInfo();
+        return;
+    }
+
+    
+const orbits = orbitContainer.querySelectorAll(".orbit");
+
+const containerRect = orbitContainer.getBoundingClientRect();
+
+// Centre réel du système solaire à l'écran
+const centerX = containerRect.left + containerRect.width / 2;
+const centerY = containerRect.top + containerRect.height / 2;
+
+// Prise en compte d'un éventuel redimensionnement
+const scale = containerRect.width / orbitContainer.offsetWidth;
+
+const mouseX = event.clientX - centerX;
+const mouseY = event.clientY - centerY;
+
+const mouseDistance = Math.sqrt(
+    mouseX * mouseX + mouseY * mouseY
+);
+
+let hoveredOrbit = null;
+let closestDistance = Infinity;
+
+orbits.forEach(orbit => {
+
+    const orbitRadius = parseFloat(orbit.style.width) / 2 * scale;
+
+    const distance = Math.abs(mouseDistance - orbitRadius);
+
+    // Tolérance de détection en pixels
+    if (distance < 10 && distance < closestDistance) {
+        closestDistance = distance;
+        hoveredOrbit = orbit;
+    }
+
+});
+
+hidePlanetInfo();
+
+if (!hoveredOrbit) return;
+
+
+    hoveredOrbit.classList.add("is-hovered");
+
+    const planetVisual = hoveredOrbit.querySelector(".orbit-planet");
+
+    if (planetVisual) {
+        planetVisual.classList.add("is-hovered");
+    }
+
+    const planet = solarSystem.planets.find(
+        p => p.id == hoveredOrbit.dataset.planetId
+    );
+
+    if (!planet) return;
+
+    // Création sécurisée des informations
+    planetInfoTooltip.replaceChildren();
+
+    const title = document.createElement("h3");
+    title.textContent = planet.name;
+
+    const type = document.createElement("p");
+    type.textContent = "Type : " + planet.type;
+
+    const size = document.createElement("p");
+    size.textContent = "Taille : " + planet.size + " px";
+
+    const speed = document.createElement("p");
+    speed.textContent = "Vitesse orbitale : " +
+        Number(planet.speed).toFixed(1) + " s";
+
+    planetInfoTooltip.append(title, type, size, speed);
+
+    // Positionnement de l'infobulle
+    const viewRect = solarView.getBoundingClientRect();
+
+    let x = event.clientX - viewRect.left + 18;
+    let y = event.clientY - viewRect.top + 18;
+
+    planetInfoTooltip.style.left = x + "px";
+    planetInfoTooltip.style.top = y + "px";
+
+    planetInfoTooltip.classList.add("visible");
+});
+
+
+
 
 
 // ==========================================
@@ -576,6 +1118,9 @@ let lastMouseY = 0;
 // Calcul des vitesses
 function updateOrbitSpeeds() {
 
+
+    
+    // Accélération des orbites
     const orbits = solarView.querySelectorAll(".orbit");
 
     orbits.forEach(orbit => {
@@ -588,6 +1133,26 @@ function updateOrbitSpeeds() {
 
     });
 
+
+    // Accélération du ciel étoilé
+    const starLayers = document.querySelectorAll(".star-layer");
+
+    const starSpeeds = {
+        far: 100,
+        middle: 65,
+        near: 40
+    };
+
+    starLayers.forEach(layer => {
+    const baseSpeed = starSpeeds[
+        [...layer.classList].find(name => starSpeeds[name])
+    ];
+
+    const newSpeed = Math.max(baseSpeed / (1 + chaos * 2), 2.5);
+
+    layer.style.animationDuration = newSpeed + "s";
+});
+updateChaosEyes();
 }
 
 
@@ -695,6 +1260,8 @@ function stopDragging() {
 
     solarView.classList.remove("is-pressed");
 
+    updateChaosEyes();
+
     const orbits = solarView.querySelectorAll(".orbit");
 
     orbits.forEach(orbit => {
@@ -715,31 +1282,84 @@ document.addEventListener("pointercancel", stopDragging);
 
 
 // ==========================================
-// FENÊTRE DE CRÉATION D'UNE PLANÈTE
+// FENÊTRE DE CRÉATION ET MODIFICATION
 // ==========================================
 
 function openPlanetModal() {
 
     if (solarSystem.planets.length >= 10) return;
 
+    editingPlanetId = null;
+
     starMenu.classList.add("hidden");
 
+    // Préparer le formulaire
     document.getElementById("planetName").value = "";
+    document.getElementById("planetType").value = "Tellurique";
+    document.getElementById("planetColor").value = "#548cff";
+    document.getElementById("planetSize").value = 30;
+
+    // Changer le titre et le bouton
+    planetModal.querySelector("h2").textContent =
+        "Nouvelle planète";
+
+    document.getElementById("confirmBtn").textContent =
+        "Créer";
 
     planetModal.showModal();
 
 }
 
 
+// Ouvrir une planète en mode modification
+function openEditPlanetModal(id) {
+
+    const planet = solarSystem.planets.find(
+        planet => planet.id === id
+    );
+
+    if (!planet) return;
+
+    editingPlanetId = id;
+
+    // Remplir les champs avec les données existantes
+    document.getElementById("planetName").value =
+        planet.name;
+
+    document.getElementById("planetType").value =
+        planet.type;
+
+    document.getElementById("planetColor").value =
+        planet.color;
+
+    document.getElementById("planetSize").value =
+        planet.size;
+
+    // Changer le titre et le bouton
+    planetModal.querySelector("h2").textContent =
+        "Modifier la planète";
+
+    document.getElementById("confirmBtn").textContent =
+        "Enregistrer";
+
+    planetModal.showModal();
+
+}
+
+
+// Fermer la fenêtre
 function closePlanetModal() {
 
     if (planetModal.open) {
         planetModal.close();
     }
 
+    editingPlanetId = null;
+
 }
 
 
+// Boutons
 addPlanetBtn.addEventListener("click", openPlanetModal);
 
 document.getElementById("cancelBtn")
@@ -747,7 +1367,6 @@ document.getElementById("cancelBtn")
 
 document.getElementById("confirmBtn")
     .addEventListener("click", addPlanet);
-
 
 // ==========================================
 // NOM DU SYSTÈME

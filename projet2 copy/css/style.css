@@ -1,0 +1,1748 @@
+
+/* ==========================================
+   COULEURS
+========================================== */
+
+:root {
+    --space-dark: #050816;
+    --space-blue: #0b1026;
+    --space-purple: #1a1333;
+
+    --star-white: #eaf4ff;
+    --star-blue: #7fd6ff;
+
+    --nebula-purple: #9d7bff;
+    --nebula-pink: #ff7ee2;
+
+    --accent-cyan: #4de8ff;
+    --accent-violet: #8a6cff;
+}
+
+
+/* ==========================================
+   BASE
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(
+            circle at top,
+            #1a1333 0%,
+            #0b1026 40%,
+            #050816 100%
+        );
+
+    background-size:
+        120px 120px,
+        200px 200px,
+        cover;
+
+    background-position:
+        0 0,
+        50px 50px,
+        center;
+
+    color: #d7e4ff;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ==========================================
+   BARRE DE NAVIGATION
+========================================== */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+
+    height: 75px;
+    padding: 0 8%;
+
+    background: rgba(20, 25, 50, 0.85);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #4de8ff33;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar h1 {
+    font-size: 23px;
+}
+
+.navbar h1 span {
+    color: var(--accent-cyan);
+}
+
+#saveStatus {
+    font-size: 13px;
+    color: var(--accent-cyan);
+}
+
+
+/* ==========================================
+   ÉCRAN D'INTRODUCTION
+========================================== */
+
+#ecran-intro {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background:
+        radial-gradient(
+            circle,
+            #20154b 0%,
+            #0b1026 60%,
+            #050816 100%
+        );
+
+    color: #c8d7ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 1000;
+
+    transition: opacity 2s ease;
+}
+
+#texte-intro {
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-align: center;
+
+    opacity: 0;
+
+    animation: apparition 2s forwards;
+}
+
+@keyframes apparition {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+.disparition {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   CONTENU PRINCIPAL
+========================================== */
+
+.container {
+    position: relative;
+
+    width: 100%;
+    height: calc(100vh - 75px);
+
+    padding: 0;
+}
+
+
+/* ==========================================
+   VUE SPATIALE
+========================================== */
+
+
+#solarView {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+    max-height: none;
+
+    margin: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #171b3b 0%,
+            #0b1026 48%,
+            #050816 100%
+        );
+
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+}
+
+/* ==========================================
+   CIEL ÉTOILÉ
+========================================== */
+
+/* ==========================================
+   NÉBULEUSES
+========================================== */
+
+
+/* ==========================================
+   COULEURS DES NÉBULEUSES
+========================================== */
+
+/* Ambiance par défaut : naine jaune */
+
+#starfield {
+    --nebula-1: #9d55ff;
+    --nebula-2: #ff55bd;
+    --nebula-3: #367dff;
+    --nebula-4: #35dfff;
+
+    --nebula-intensity: 0.35;
+}
+
+/* Naine rouge */
+
+#starfield.theme-naine-rouge {
+    --nebula-1: #ff392b;
+    --nebula-2: #ff6b35;
+    --nebula-3: #a52b70;
+    --nebula-4: #ffad55;
+}
+
+/* Étoile bleue */
+
+#starfield.theme-etoile-bleue {
+    --nebula-1: #315bff;
+    --nebula-2: #6b5cff;
+    --nebula-3: #00bfff;
+    --nebula-4: #a5eaff;
+}
+
+/* Géante rouge */
+
+#starfield.theme-geante-rouge {
+    --nebula-1: #b51d36;
+    --nebula-2: #ff542e;
+    --nebula-3: #8c286d;
+    --nebula-4: #ff9b43;
+}
+
+/* Géante bleue */
+
+#starfield.theme-geante-bleue {
+    --nebula-1: #2545bd;
+    --nebula-2: #673dff;
+    --nebula-3: #168cff;
+    --nebula-4: #68e5ff;
+}
+
+/* Naine blanche */
+
+#starfield.theme-naine-blanche {
+    --nebula-1: #a9caff;
+    --nebula-2: #c7b9ff;
+    --nebula-3: #6cbcff;
+    --nebula-4: #e8f5ff;
+}
+
+.nebula-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nebula {
+    position: absolute;
+    width: 65%;
+    height: 65%;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.65;
+    opacity: var(--nebula-intensity);
+transition: opacity 1.5s ease;
+}
+
+/* Nébuleuse violette */
+
+.nebula-purple {
+    top: -15%;
+    left: -10%;
+
+    background: radial-gradient(
+    ellipse,
+    var(--nebula-1) 0%,
+    var(--nebula-2) 35%,
+    transparent 75%
+);
+}
+
+/* Nébuleuse rose */
+
+.nebula-pink {
+    top: 35%;
+    right: -15%;
+
+    background: radial-gradient(
+    ellipse,
+    var(--nebula-2) 0%,
+    var(--nebula-3) 35%,
+    transparent 75%
+);
+}
+
+/* Nébuleuse bleue */
+
+.nebula-blue {
+    bottom: -25%;
+    left: 20%;
+
+    background: radial-gradient(
+    ellipse,
+    var(--nebula-3) 0%,
+    var(--nebula-4) 40%,
+    transparent 75%
+);
+}
+
+/* Nébuleuse turquoise */
+
+.nebula-cyan {
+    top: 5%;
+    right: 25%;
+
+    background: radial-gradient(
+    ellipse,
+    var(--nebula-4) 0%,
+    var(--nebula-1) 35%,
+    transparent 75%
+);
+}
+
+#starfield {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+.star-layer {
+    position: absolute;
+
+    inset: -100%;
+
+    width: 300%;
+    height: 300%;
+
+    background-repeat: repeat;
+
+    will-change: transform;
+}
+
+/* Étoiles lointaines */
+
+.star-layer.far {
+    opacity: 0.45;
+
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, white 99%, transparent),
+        radial-gradient(1px 1px at 100px 80px, #a9caff 99%, transparent),
+        radial-gradient(1px 1px at 170px 150px, white 99%, transparent);
+
+    background-size: 220px 220px;
+
+    animation: starsDrift 100s linear infinite;
+}
+
+/* Étoiles intermédiaires */
+
+.star-layer.middle {
+    opacity: 0.65;
+
+    background-image:
+        radial-gradient(1.5px 1.5px at 40px 60px, white 99%, transparent),
+        radial-gradient(2px 2px at 150px 120px, #9ddfff 99%, transparent),
+        radial-gradient(1px 1px at 200px 40px, #c9b7ff 99%, transparent);
+
+    background-size: 270px 270px;
+
+    animation: starsDrift 65s linear infinite;
+}
+
+/* Étoiles proches */
+
+.star-layer.near {
+    opacity: 0.8;
+
+    background-image:
+        radial-gradient(2px 2px at 80px 100px, white 99%, transparent),
+        radial-gradient(2px 2px at 190px 50px, #a9eaff 99%, transparent);
+
+    background-size: 340px 340px;
+
+    animation: starsDrift 40s linear infinite;
+}
+
+/* Déplacement naturel */
+
+@keyframes starsDrift {
+
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-120px, -180px, 0);
+    }
+
+}
+
+/* ==========================================
+   CONTENEUR DES ORBITES
+========================================== */
+
+#orbitContainer {
+    position: relative;
+
+    width: min(850px, 100%);
+    aspect-ratio: 1 / 1;
+
+    height: auto;
+
+    margin: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    translate: 0 0;
+
+    transition: translate 0.12s ease-out;
+
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   SOLEIL
+========================================== */
+
+#starVisual {
+    position: relative;
+
+    width: 130px;
+    height: 130px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    z-index: 2;
+
+    cursor: pointer;
+
+    transition:
+        filter 0.4s ease,
+        box-shadow 0.4s ease;
+    
+    box-shadow:
+        0 0 20px var(--star-glow, #ffce70),
+        0 0 45px var(--star-glow, #ffce70),
+        0 0 80px var(--star-glow, #ffce70);
+}
+
+
+/* Soleil pendant le clic */
+
+#solarView.is-pressed #starVisual {
+    filter: brightness(1.8);
+
+    box-shadow:
+        0 0 30px var(--star-glow, #ffce70),
+        0 0 65px var(--star-glow, #ffce70),
+        0 0 110px var(--star-glow, #ffce70),
+        0 0 160px var(--star-glow, #ffce70);
+}
+
+
+/* ==========================================
+   ORBITES
+========================================== */
+
+.orbit {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    border: 1px solid #ffffff40;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: revolution linear infinite;
+
+    transition:
+        filter 0.5s ease,
+        translate 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+
+@keyframes revolution {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotateX(var(--tilt-y, 0deg))
+            rotateY(var(--tilt-x, 0deg))
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotateX(var(--tilt-y, 0deg))
+            rotateY(var(--tilt-x, 0deg))
+            rotate(360deg);
+    }
+
+}
+
+
+/* ==========================================
+   PLANÈTES
+========================================== */
+
+.orbit-planet {
+    position: absolute;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    translate: 0 0;
+
+    transition:
+        translate 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    will-change: translate;
+}
+
+
+/* ==========================================
+   MENU DU SOLEIL
+========================================== */
+
+.star-menu {
+    position: absolute;
+
+    z-index: 20;
+
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    transform: translate(90px, -50%);
+
+    padding: 15px;
+
+    background: #151b38;
+
+    border: 1px solid #4de8ff66;
+    border-radius: 14px;
+
+    box-shadow: 0 0 25px #4de8ff22;
+}
+
+
+/* ==========================================
+   BOUTONS
+========================================== */
+
+button {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #4de8ff,
+        #8a6cff
+    );
+
+    color: white;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(77, 232, 255, 0.6),
+        0 0 45px rgba(138, 108, 255, 0.5);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   BULLE DES PLANÈTES
+========================================== */
+
+.planet-bubble {
+    position: fixed;
+
+    right: 30px;
+    bottom: 30px;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 50%;
+
+    z-index: 30;
+
+    font-size: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==========================================
+   PANNEAU DES PLANÈTES
+========================================== */
+
+.planet-drawer {
+    position: fixed;
+
+    top: 75px;
+    right: 0;
+
+    width: 340px;
+    height: calc(100vh - 75px);
+
+    padding: 22px;
+
+    overflow-y: auto;
+
+    z-index: 25;
+
+    background: #0b1026;
+
+    border-left: 1px solid #4de8ff44;
+
+    box-shadow: -10px 0 35px #0008;
+}
+
+.drawer-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.drawer-header h2 {
+    margin-bottom: 8px;
+}
+
+.drawer-header p {
+    color: #85899a;
+    font-size: 13px;
+}
+
+#closePlanetDrawer {
+    font-size: 24px;
+    padding: 5px 12px;
+}
+
+
+/* ==========================================
+   CARTES DES PLANÈTES
+========================================== */
+
+#planetContainer {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+
+    list-style: none;
+}
+
+.planet-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 25, 50, 0.95),
+            rgba(8, 12, 25, 0.95)
+        );
+
+    border: 1px solid rgba(77, 232, 255, 0.15);
+
+    border-radius: 12px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+
+    transition: 0.2s;
+}
+
+.planet-card:hover {
+    border-color: rgba(77, 232, 255, 0.4);
+
+    box-shadow:
+        0 0 20px rgba(77, 232, 255, 0.15),
+        0 0 50px rgba(138, 108, 255, 0.15);
+
+    transform: translateY(-5px);
+}
+
+.planet-preview {
+    display: block;
+
+    border-radius: 50%;
+
+    margin-bottom: 18px;
+}
+
+.planet-card h3 {
+    margin-bottom: 8px;
+}
+
+.planet-card p {
+    color: #85899a;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.delete-btn {
+    background: #f2e7e7;
+    color: #bc5a5a;
+}
+
+
+/* ==========================================
+   FENÊTRES DIALOG
+========================================== */
+
+dialog.modal {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+
+    padding: 20px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #1a1a1a;
+
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fenêtre fermée */
+
+dialog.modal:not([open]) {
+    display: none;
+}
+
+/* Fenêtre ouverte */
+
+dialog.modal[open] {
+    display: flex;
+}
+
+/* Fond derrière la fenêtre */
+
+dialog.modal::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+}
+
+
+/* ==========================================
+   CONTENU DES FENÊTRES
+========================================== */
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #f7f8fc;
+
+    color: #222;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 15px 50px #0008;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content label {
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: 14px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 8px;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    border: 1px solid #d5d9e5;
+}
+
+.modal-content input[type="color"] {
+    height: 45px;
+    cursor: pointer;
+}
+
+.modal-content input[type="range"] {
+    cursor: pointer;
+}
+
+.modal-content p {
+    margin-top: 8px;
+}
+
+.modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.secondary {
+    background: #e9eaf0;
+    color: #333;
+}
+
+.secondary:hover {
+    background: #d7d9e2;
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   CLASSE UTILITAIRE
+========================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 850px) {
+
+    #orbitContainer {
+        width: 100%;
+    }
+
+    .planet-drawer {
+        width: 340px;
+    }
+
+}
+
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .navbar h1 {
+        font-size: 20px;
+    }
+
+    #texte-intro {
+        font-size: 17px;
+        padding: 20px;
+    }
+
+    #orbitContainer {
+        transform: scale(0.8);
+    }
+
+    .star-menu {
+        transform: translate(55px, -50%) scale(0.85);
+        transform-origin: left center;
+    }
+
+    .planet-drawer {
+        width: min(340px, 90vw);
+    }
+
+    .planet-bubble {
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
+}
+
+/* Déplacement des cartes */
+
+.planet-card {
+    cursor: grab;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.planet-card:active {
+    cursor: grabbing;
+}
+
+.planet-card.dragging {
+    opacity: 0.4;
+    transform: scale(0.96);
+}
+
+#resetSystemBtn {
+    background: rgba(255, 100, 100, 0.12);
+    color: #ff8585;
+    border: 1px solid rgba(255, 100, 100, 0.35);
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#resetSystemBtn:hover {
+    background: rgba(255, 100, 100, 0.25);
+    border-color: #ff8585;
+}
+
+
+/* ==========================================
+   FENÊTRES COSMIQUES
+========================================== */
+
+/* Fond sombre derrière les fenêtres */
+dialog.modal::backdrop {
+    background: rgba(2, 4, 18, 0.78);
+    backdrop-filter: blur(8px);
+    animation: backdropAppear 0.5s ease forwards;
+}
+
+/* Fenêtre principale */
+dialog.modal {
+    width: min(90%, 460px);
+    max-width: 460px;
+    padding: 0;
+    border: 1px solid rgba(127, 214, 255, 0.45);
+    border-radius: 20px;
+    background: transparent;
+    color: #eaf4ff;
+    overflow: visible;
+
+    box-shadow:
+        0 0 20px rgba(80, 150, 255, 0.18),
+        0 0 55px rgba(130, 80, 255, 0.15);
+
+    animation: modalAppear 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Contenu de la fenêtre */
+.modal-content {
+    position: relative;
+    padding: 30px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 90% 0%,
+            rgba(115, 80, 255, 0.18),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 0% 100%,
+            rgba(0, 190, 255, 0.12),
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #111a38,
+            #090e22 65%,
+            #10132c
+        );
+}
+
+/* Petite ligne lumineuse en haut */
+.modal-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #7fd6ff,
+        #a78bff,
+        transparent
+    );
+
+    box-shadow: 0 0 12px #7fd6ff;
+}
+
+/* Titres */
+.modal-content h2 {
+    color: #eaf4ff;
+    margin-top: 0;
+    text-shadow: 0 0 12px rgba(127, 214, 255, 0.45);
+}
+
+/* Labels */
+.modal-content label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    color: #a9c9ed;
+    font-size: 0.9rem;
+}
+
+/* Champs de saisie */
+.modal-content input:not([type="range"]):not([type="color"]),
+.modal-content select {
+    width: 100%;
+    padding: 11px 13px;
+
+    color: #eaf4ff;
+    background: rgba(5, 12, 35, 0.85);
+
+    border: 1px solid rgba(127, 214, 255, 0.3);
+    border-radius: 9px;
+
+    outline: none;
+    transition: 0.25s ease;
+}
+
+/* Focus des champs */
+.modal-content input:focus,
+.modal-content select:focus {
+    border-color: #7fd6ff;
+    box-shadow: 0 0 12px rgba(127, 214, 255, 0.25);
+}
+
+/* Curseur de taille */
+.modal-content input[type="range"] {
+    width: 100%;
+    accent-color: #7fd6ff;
+}
+
+/* Sélecteur de couleur */
+.modal-content input[type="color"] {
+    width: 55px;
+    height: 38px;
+    padding: 3px;
+
+    background: #101a38;
+    border: 1px solid rgba(127, 214, 255, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Zone des boutons */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* Boutons */
+.modal-actions button {
+    padding: 10px 18px;
+    border-radius: 9px;
+    border: 1px solid #7fd6ff;
+
+    color: #eaf4ff;
+    background: linear-gradient(
+        135deg,
+        #235b91,
+        #343078
+    );
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* Survol */
+.modal-actions button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 12px rgba(127, 214, 255, 0.35),
+        0 0 25px rgba(130, 80, 255, 0.2);
+}
+
+/* Bouton secondaire */
+.modal-actions button.secondary {
+    background: rgba(15, 23, 48, 0.9);
+    border-color: rgba(160, 180, 220, 0.35);
+    color: #b9c7df;
+}
+
+
+/* ==========================================
+   ANIMATIONS D'APPARITION
+========================================== */
+
+@keyframes backdropAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* ==========================================
+   SURVOL DES ORBITES
+========================================== */
+
+/* Orbite illuminée */
+.orbit.is-hovered {
+    border-color: #7fd6ff;
+
+    filter:
+        drop-shadow(0 0 4px #4de8ff)
+        drop-shadow(0 0 10px #4de8ff);
+
+    transition:
+        filter 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Planète illuminée */
+.orbit-planet.is-hovered {
+    filter: brightness(1.8);
+
+    box-shadow:
+        0 0 15px #7fd6ff,
+        0 0 30px #4de8ff,
+        0 0 55px #4de8ff !important;
+
+    transition:
+        filter 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* ==========================================
+   FICHE D'INFORMATION DE LA PLANÈTE
+========================================== */
+
+.planet-info-tooltip {
+    position: absolute;
+
+    z-index: 50;
+
+    min-width: 190px;
+    max-width: 240px;
+
+    padding: 15px 18px;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 26, 56, 0.96),
+            rgba(5, 10, 30, 0.96)
+        );
+
+    border: 1px solid rgba(77, 232, 255, 0.65);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 15px rgba(77, 232, 255, 0.2),
+        0 0 35px rgba(138, 108, 255, 0.15);
+
+    backdrop-filter: blur(12px);
+
+    color: #eaf4ff;
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+    visibility: hidden;
+}
+
+/* Fiche visible */
+.planet-info-tooltip.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    visibility: visible;
+}
+
+/* Nom */
+.planet-info-tooltip h3 {
+    color: #7fd6ff;
+
+    font-size: 16px;
+
+    margin-bottom: 10px;
+
+    text-shadow: 0 0 10px #4de8ff66;
+}
+
+/* Informations */
+.planet-info-tooltip p {
+    color: #b9c9e8;
+
+    font-size: 12px;
+
+    margin-top: 6px;
+}
+
+
+/* ==========================================
+   YEUX MYSTÉRIEUX DU CHAOS
+========================================== */
+
+.chaos-eyes {
+    position: absolute;
+
+    top: 22%;
+    left: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 45px;
+
+    transform: translateX(-50%) scale(0.8);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 0 12px #6d8cff)
+        drop-shadow(0 0 30px #7255ff);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+.chaos-eyes.visible {
+    opacity: 0.85;
+
+    transform: translateX(-50%) scale(1);
+}
+
+.chaos-eye {
+    position: relative;
+
+    display: block;
+
+    width: 48px;
+    height: 23px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #d9eaff 0%,
+            #829dff 45%,
+            #343b86 100%
+        );
+
+    box-shadow:
+        0 0 10px #8daaff,
+        0 0 25px #596dff;
+}
+
+.chaos-pupil {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 12px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    background: #080b24;
+
+    transform: translate(-50%, -50%);
+}
+
+.chaos-eye::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #090d25;
+
+    transform: scaleY(0);
+
+    transform-origin: top;
+
+    animation: chaosBlink 5s infinite;
+}
+
+.chaos-eye:nth-child(2)::after {
+    animation-delay: 0.25s;
+}
+
+@keyframes chaosBlink {
+
+    0%, 43%, 47%, 100% {
+        transform: scaleY(0);
+    }
+
+    45% {
+        transform: scaleY(1);
+    }
+
+}
+
+
+/* ==========================================
+   APPARITIONS DESSINÉES
+========================================== */
+
+.apparition-layer {
+    position: absolute;
+    inset: 0;
+
+    /* Les dessins passent devant le système solaire */
+    z-index: 3;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.apparition {
+    position: absolute;
+
+    height: auto;
+    object-fit: contain;
+
+    opacity: 0;
+
+    transform: translate(-50%, -50%) scale(0.9);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.5s ease,
+        transform 2s ease;
+
+    filter:
+        drop-shadow(0 0 5px #b8caff)
+        drop-shadow(0 0 15px #758cff);
+}
+
+/* Apparition visible */
+.apparition.visible {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+/* ==========================================
+   YEUX DU CHAOS
+========================================== */
+
+.apparition-eyes {
+    width: min(100%, 1000px);
+
+    left: 50%;
+    top: 50%;
+}
+
+
+/* ==========================================
+   CONSTELLATION DU PETIT PRINCE
+========================================== */
+
+.apparition-prince {
+    width: min(42%, 1000px);
+
+    left: 20%;
+    top: 50%;
+}
+
+/* ==========================================
+   MELANCHOLIA — PLANÈTE GÉANTE
+========================================== */
+
+.melancholia-planet {
+    position: absolute;
+
+    z-index: 8;
+
+    width: 110px;
+    height: 110px;
+
+    left: -500px;
+    top: 50%;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 28%,
+            #d8f5ff 0%,
+            #79cfff 12%,
+            #2866b8 38%,
+            #101b54 72%,
+            #05091e 100%
+        );
+
+    box-shadow:
+        0 0 25px #74caff,
+        0 0 70px #398cff,
+        0 0 130px #2455ff,
+        0 0 220px #283cff;
+
+    transition:
+        left 4s cubic-bezier(0.2, 0.7, 0.3, 1),
+        top 4s ease,
+        transform 4s cubic-bezier(0.2, 0.7, 0.3, 1),
+        opacity 1s ease;
+}
+
+/* Atmosphère lumineuse */
+
+.melancholia-planet::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -18%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 48%,
+            #65caff55 60%,
+            #367cff33 72%,
+            transparent 76%
+        );
+
+    filter: blur(12px);
+}
+
+/* Apparition de la planète */
+
+.melancholia-planet.approaching {
+    opacity: 1;
+}
+
+/* Impact */
+
+.melancholia-planet.impact {
+    opacity: 0;
+
+    filter: brightness(3);
+}
+
+/* Planète détruite visuellement */
+
+.orbit-planet.melancholia-destroyed {
+    opacity: 0;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+
+/* ==========================================
+   FLASH DE COLLISION
+========================================== */
+
+.melancholia-flash {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 9;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #ffffff 0%,
+            #bceaff55 12%,
+            #658cff22 35%,
+            transparent 70%
+        );
+
+    transition: opacity 0.5s ease;
+}
+
+.melancholia-flash.visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   MES FORÊTS — ALIGNEMENT POÉTIQUE
+========================================== */
+
+
+/* ==========================================
+   ALIGNEMENT DES PLANETES — MODE POESIE
+========================================== */
+
+#solarView.poetry-mode .orbit {
+    animation: none !important;
+
+    /* On conserve le centrage des orbites */
+    transform: translate(-50%, -50%) !important;
+
+    /* On masque les trajectoires */
+    border-color: transparent !important;
+}
+
+/* SUPPRESSION DES TRAITS BLEUS */
+
+#solarView.poetry-mode .orbit::before,
+#solarView.poetry-mode .orbit::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* POSITIONNEMENT DES PLANETES */
+
+#solarView.poetry-mode .orbit-planet {
+    position: absolute;
+
+    left: 0%;
+    top: 50%;
+
+    transform: translate(
+    calc(-50% + var(--poetry-x) - 200px),
+    -50%
+);
+
+    transition: transform 2s ease;
+}
+
+/* Apparition du texte */
+
+.poetry-text {
+
+    position: absolute;
+
+    z-index: 10;
+
+    left: 50%;
+    top: 18%;
+
+    width: 90%;
+
+    transform: translate(-50%, 20px);
+
+    text-align: center;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    color: #eaf4ff;
+
+    text-shadow:
+        0 0 10px #8bdcff,
+        0 0 25px #659dff;
+
+    transition:
+        opacity 3s ease,
+        transform 3s ease;
+
+}
+
+/* Phrase */
+
+.poetry-text p {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(18px, 2.5vw, 30px);
+
+    font-style: italic;
+
+    letter-spacing: 1px;
+
+}
+
+/* Nom de l'autrice */
+
+.poetry-text span {
+
+    display: block;
+
+    margin-top: 20px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    color: #9dcfff;
+
+}
+
+/* Texte visible */
+
+.poetry-text.visible {
+
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+
+}
+
+.orbit.melancholia-destroyed {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
